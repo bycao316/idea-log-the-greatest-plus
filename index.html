@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="application-name" content="Personal Vault" />
+    <meta name="apple-mobile-web-app-title" content="Personal Vault" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="离线优先的个人 Markdown 知识库" />
+    <title>Personal Vault</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LOCAL VAULT</p>
+          <h1>Idea Log</h1>
+          <p class="status-line" id="vaultStatus">离线优先，本地保存</p>
+          <p class="status-line" id="completedCounter">已完成 0 条</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="toggleFilters" type="button" aria-label="筛选笔记" aria-expanded="false">
+            <span aria-hidden="true">≡</span>
+          </button>
+          <button class="category-button" data-category="idea" type="button" aria-label="新增想法">
+            <span aria-hidden="true">?</span>
+          </button>
+          <button class="category-button" data-category="diary" type="button" aria-label="新增日记">
+            <span aria-hidden="true">☀</span>
+          </button>
+          <button class="category-button" data-category="poem" type="button" aria-label="新增诗集">
+            <span aria-hidden="true">☾</span>
+          </button>
+          <button class="add-button" data-category="other" type="button" aria-label="新增其他">
+            <span aria-hidden="true">+</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="vault-tools">
+        <button id="installApp" type="button" hidden>安装应用</button>
+        <button id="toggleSettings" type="button" aria-expanded="false">设置</button>
+        <button id="connectFolder" type="button">连接 iCloud 文件夹</button>
+        <button id="exportNote" type="button">导出当前笔记</button>
+        <label class="import-button">
+          导入 Markdown
+          <input id="importMarkdown" type="file" accept=".md,.markdown,text/markdown,text/plain" multiple />
+        </label>
+      </section>
+
+      <section class="settings-panel" id="settingsPanel" hidden>
+        <label class="switch-row">
+          <input id="autoTitleEnabled" type="checkbox" />
+          <span>自动生成标题</span>
+        </label>
+        <label>
+          <span>标题生成模式</span>
+          <select id="titleMode">
+            <option value="local">本地关键词模式</option>
+            <option value="ai">AI模式（预留）</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="filter-panel" id="filterPanel" hidden>
+        <label>
+          <span>月份</span>
+          <select id="monthFilter">
+            <option value="all">全部月份</option>
+          </select>
+        </label>
+        <label>
+          <span>分类</span>
+          <select id="categoryFilter">
+            <option value="all">全部分类</option>
+            <option value="diary">日记</option>
+            <option value="idea">想法</option>
+            <option value="poem">诗集</option>
+            <option value="other">其他</option>
+          </select>
+        </label>
+        <label>
+          <span>字数</span>
+          <select id="wordFilter">
+            <option value="all">全部字数</option>
+            <option value="0-50">0 - 50 字</option>
+            <option value="51-200">51 - 200 字</option>
+            <option value="201-500">201 - 500 字</option>
+            <option value="501-999999">500 字以上</option>
+          </select>
+        </label>
+        <button class="clear-filter" id="clearFilters" type="button">清除筛选</button>
+      </section>
+
+      <section class="workspace">
+        <aside class="note-list" id="noteList" aria-label="笔记列表"></aside>
+        <article class="editor-pane" id="editorPane">
+          <div class="editor-meta">
+            <input id="noteTitle" type="text" placeholder="标题可不填，会自动生成" />
+            <div class="note-facts">
+              <span id="noteCategory">其他</span>
+              <span id="noteDate"></span>
+              <span id="wordCount">0 字</span>
+            </div>
+          </div>
+          <textarea id="noteBody" placeholder="用 Markdown 写下这一刻..."></textarea>
+          <div class="editor-actions">
+            <button class="delete-button" id="deleteNote" type="button">删除当前笔记</button>
+            <button class="complete-button" id="completeNote" type="button">
+              <span aria-hidden="true">✓</span> 完成
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <template id="noteTemplate">
+        <div class="note-item">
+          <button class="note-item-main" type="button">
+            <span class="note-item-title"></span>
+            <span class="note-item-meta"></span>
+          </button>
+          <div class="note-item-controls">
+            <button class="note-delete-button" type="button" aria-label="删除笔记">
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+        </div>
+      </template>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

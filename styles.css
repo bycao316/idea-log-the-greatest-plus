@@ -1,0 +1,490 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #050505;
+  color: #f4f1ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(110, 190, 255, 0.12), transparent 32rem),
+    linear-gradient(180deg, #050505 0%, #101010 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+.import-button {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f1ea;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.eyebrow,
+.status-line {
+  margin: 0;
+  color: #8fa6b7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+#completedCounter {
+  display: inline-block;
+  margin-top: 6px;
+  color: #7fe3ab;
+}
+
+h1 {
+  margin: 8px 0;
+  color: #ffffff;
+  font-size: clamp(34px, 7vw, 68px);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  max-width: 300px;
+}
+
+.icon-button,
+.category-button,
+.add-button {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.icon-button,
+.category-button {
+  width: 46px;
+  height: 46px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-button {
+  border-radius: 8px;
+}
+
+.category-button {
+  border-radius: 50%;
+}
+
+.icon-button span {
+  font-size: 26px;
+  line-height: 1;
+  transform: rotate(90deg);
+}
+
+.category-button span {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.add-button {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #f4f1ea;
+  color: #080808;
+}
+
+.add-button span {
+  transform: translateY(-2px);
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.icon-button:hover,
+.icon-button.is-active,
+.category-button:hover {
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.add-button:hover,
+.category-button:hover {
+  transform: scale(1.05);
+}
+
+.vault-tools,
+.filter-panel,
+.settings-panel {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.vault-tools {
+  grid-template-columns: repeat(4, max-content);
+}
+
+.vault-tools button,
+.import-button,
+.clear-filter {
+  min-height: 40px;
+  border-radius: 8px;
+  background: #151515;
+  padding: 0 14px;
+}
+
+.import-button {
+  display: grid;
+  place-items: center;
+}
+
+.import-button input {
+  display: none;
+}
+
+.vault-tools button:hover,
+.import-button:hover,
+.clear-filter:hover {
+  background: #202020;
+}
+
+.filter-panel {
+  grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) minmax(140px, 1fr) auto;
+  align-items: end;
+}
+
+.filter-panel[hidden],
+.settings-panel[hidden] {
+  display: none;
+}
+
+.filter-panel label,
+.settings-panel label {
+  display: grid;
+  gap: 7px;
+}
+
+.filter-panel label span,
+.settings-panel label span {
+  color: #9fb0bb;
+  font-size: 13px;
+}
+
+.settings-panel {
+  grid-template-columns: minmax(180px, max-content) minmax(220px, 320px);
+  align-items: end;
+}
+
+.switch-row {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  min-height: 40px;
+}
+
+.switch-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: #f4f1ea;
+}
+
+select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: #151515;
+  color: #f4f1ea;
+  padding: 0 12px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  min-height: 620px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  overflow: hidden;
+}
+
+.note-list {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 66px;
+  border-radius: 8px;
+  background: transparent;
+  padding: 4px 4px 4px 10px;
+}
+
+.note-item:hover,
+.note-item.is-active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.note-item.is-completed {
+  opacity: 0.6;
+}
+
+.note-item-main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  text-align: left;
+}
+
+.note-item-title {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-item.is-completed .note-item-title {
+  text-decoration: line-through;
+  text-decoration-color: rgba(244, 241, 234, 0.5);
+}
+
+.note-item-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.note-delete-button {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #b9c3ca;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.note-delete-button:hover {
+  background: rgba(255, 99, 99, 0.18);
+  color: #ff8f8f;
+}
+
+.note-item-meta,
+.note-facts,
+.empty-state {
+  color: #9fb0bb;
+  font-size: 13px;
+}
+
+.editor-pane {
+  display: grid;
+  grid-template-rows: auto minmax(420px, 1fr) auto;
+  min-width: 0;
+}
+
+.editor-meta {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#noteTitle {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.note-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#noteBody {
+  width: 100%;
+  min-height: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f7f4ee;
+  padding: 18px;
+  font-size: 18px;
+  line-height: 1.68;
+}
+
+#noteBody::placeholder,
+#noteTitle::placeholder {
+  color: #6f777d;
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px 16px;
+}
+
+.delete-button {
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: #8f9296;
+  padding: 0;
+}
+
+.delete-button:hover {
+  color: #ffffff;
+}
+
+.complete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid rgba(94, 214, 143, 0.4);
+  border-radius: 999px;
+  background: rgba(94, 214, 143, 0.16);
+  color: #7fe3ab;
+  padding: 0 18px;
+  font-weight: 700;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.complete-button:hover {
+  background: rgba(94, 214, 143, 0.28);
+}
+
+.complete-button:active {
+  transform: scale(0.96);
+}
+
+.complete-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 160px;
+  place-items: center;
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 780px) {
+  .app-shell {
+    width: min(100% - 24px, 1180px);
+    padding-top: 22px;
+  }
+
+  .topbar {
+    gap: 16px;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+    max-width: 154px;
+  }
+
+  .icon-button,
+  .category-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .add-button {
+    width: 56px;
+    height: 56px;
+  }
+
+  .vault-tools,
+  .filter-panel,
+  .settings-panel,
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .note-list {
+    max-height: 260px;
+    overflow: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .editor-pane {
+    grid-template-rows: auto minmax(360px, 1fr) auto;
+  }
+
+  #noteTitle {
+    font-size: 22px;
+  }
+
+  #noteBody {
+    font-size: 16px;
+  }
+}
